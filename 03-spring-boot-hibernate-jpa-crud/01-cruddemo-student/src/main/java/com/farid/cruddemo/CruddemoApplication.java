@@ -1,7 +1,13 @@
 package com.farid.cruddemo;
 
+import com.farid.cruddemo.dao.StudentDAO;
+import com.farid.cruddemo.entity.Student;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+import java.util.List;
 
 @SpringBootApplication
 public class CruddemoApplication {
@@ -76,7 +82,7 @@ public class CruddemoApplication {
 		}
 	}
 
-	private void updateStudent(studentDAO) {
+	private void updateStudent(StudentDAO studentDAO) {
 		int studentId = 1;
 		System.out.println("Getting student with id: " + studentId);
 		Student myStudent = studentDAO.findById(studentId);

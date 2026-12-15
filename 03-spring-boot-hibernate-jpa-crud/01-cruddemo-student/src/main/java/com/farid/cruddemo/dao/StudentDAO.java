@@ -1,9 +1,13 @@
 package com.farid.cruddemo.dao;
 
 
+import com.farid.cruddemo.entity.Student;
+
+import java.util.List;
+
 public interface StudentDAO {
 
-    void save(Sduent theStudent);
+    void save(Student theStudent);
 
     Student findById(Integer id);
 

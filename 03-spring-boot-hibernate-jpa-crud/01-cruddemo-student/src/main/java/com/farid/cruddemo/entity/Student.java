@@ -1,22 +1,24 @@
 package com.farid.cruddemo.entity;
 
 
+import jakarta.persistence.*;
+
 @Entity
 @Table(name="student")
 public class Student {
 
     @Id
     @GeneratedValue(strategy=GenerationType.IDENTITY)
-    @Colum(name="id")
+    @Column(name="id")
     private int id;
 
-    @Colum(name="first_name")
+    @Column(name="first_name")
     private String firstName;
 
-    @Colum(name="last_name")
+    @Column(name="last_name")
     private String lastName;
 
-    @Colum(name="email")
+    @Column(name="email")
     private String email;
 
     public Student() {
