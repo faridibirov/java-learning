@@ -1,0 +1,12 @@
+package com.farid.demo.rest;
+
+
+@RestController
+@RequestMapping("/test")
+public class DemoRestController {
+
+    @GetMapping("/hello")
+    public String sayHello() {
+        return "Hello World!";
+    }
+}
