@@ -1,5 +1,9 @@
 package com.farid.springboot.cruddemo.service;
 
+import com.farid.springboot.cruddemo.entity.Employee;
+
+import java.util.List;
+
 public interface EmployeeService {
 
     List<Employee> findAll();

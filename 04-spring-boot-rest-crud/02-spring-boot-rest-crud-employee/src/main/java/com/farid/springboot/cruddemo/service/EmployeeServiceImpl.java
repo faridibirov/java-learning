@@ -1,8 +1,16 @@
 package com.farid.springboot.cruddemo.service;
 
 
+import com.farid.springboot.cruddemo.dao.EmployeeDAO;
+import com.farid.springboot.cruddemo.entity.Employee;
+import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
 @Service
-public class EmployeeServiceImpl extends EmployeeService {
+public class EmployeeServiceImpl implements EmployeeService {
 
     private EmployeeDAO employeeDAO;
 

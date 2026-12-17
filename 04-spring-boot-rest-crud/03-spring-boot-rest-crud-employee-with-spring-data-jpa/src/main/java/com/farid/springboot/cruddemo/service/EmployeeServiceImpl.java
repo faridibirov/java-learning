@@ -1,8 +1,16 @@
 package com.farid.springboot.cruddemo.service;
 
 
+import com.farid.springboot.cruddemo.dao.EmployeeRepository;
+import com.farid.springboot.cruddemo.entity.Employee;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
 @Service
-public class EmployeeServiceImpl extends EmployeeService {
+public class EmployeeServiceImpl implements EmployeeService {
 
     private EmployeeRepository employeeRepository;
 
@@ -27,7 +35,7 @@ public class EmployeeServiceImpl extends EmployeeService {
         theEmployee = result.get();
        }
        else {
-        throw new RuntimeException("Did not find employee id - " + theId)
+        throw new RuntimeException("Did not find employee id - " + theId);
        }
        return theEmployee;
     }

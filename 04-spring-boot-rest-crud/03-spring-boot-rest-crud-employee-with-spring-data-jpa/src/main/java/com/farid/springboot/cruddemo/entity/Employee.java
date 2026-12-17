@@ -1,11 +1,13 @@
 package com.farid.springboot.cruddemo.entity;
 
+import jakarta.persistence.*;
+
 @Entity
 @Table(name="employee")
 public class Employee{
 
     @Id
-    @GeneratedValue(strategy=GenerationType.INDENTITY)
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
     @Column(name="id")
     private int id;
 

@@ -1,27 +1,36 @@
 package com.farid.springboot.cruddemo.rest;
 
 
+import com.farid.springboot.cruddemo.entity.Employee;
+import com.farid.springboot.cruddemo.service.EmployeeService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import tools.jackson.databind.json.JsonMapper;
+
+import java.util.List;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api")
 public class EmployeeRestController {
 
-    private EmployeeService employeeSerivce;
+    private EmployeeService employeeService;
     private JsonMapper jsonMapper;
 
     @Autowired
-    public EmployeeRestController( EmployeeService theEmployeeSerivce, JsonMapper theJsonMapper) {
-        employeeSerivce = theEmployeeSerivce;
+    public EmployeeRestController( EmployeeService theEmployeeService, JsonMapper theJsonMapper) {
+        employeeService = theEmployeeService;
         jsonMapper = theJsonMapper;
     }
 
     @GetMapping("/employees")
     public List<Employee> findAll() {
-        return employeeSerivce.findAll();
+        return employeeService.findAll();
     }
 
     @GetMapping("/employees/{employeeId}")
     public Employee getEmployee(@PathVariable int employeeId) {
-       Employee theEmployee = employeeSerivce.findById(employeeId);
+       Employee theEmployee = employeeService.findById(employeeId);
 
        if(theEmployee==null){
             throw new RuntimeException("Employee id not found - " + employeeId);
@@ -33,14 +42,14 @@ public class EmployeeRestController {
     public Employee addEmployee(@RequestBody Employee theEmployee) {
 
         theEmployee.setId(0);
-        Employee dbEmployee = employeeSerivce.save(theEmployee);
+        Employee dbEmployee = employeeService.save(theEmployee);
         return dbEmployee;
     }
 
     @PutMapping("/employees")
     public Employee updateEmployee(@RequestBody Employee theEmployee) {
 
-        Employee dbEmployee = employeeSerivce.save(theEmployee);
+        Employee dbEmployee = employeeService.save(theEmployee);
 
         return dbEmployee;
     }
@@ -48,7 +57,7 @@ public class EmployeeRestController {
     @PatchMapping("/employees/{employeeId}")
     public Employee patchEmployee(@PathVariable int employeeId, @RequestBody Map<String, Object> patchPayload) {
 
-        Employee tempEmployee = employeeSerivce.findById(employeeId);
+        Employee tempEmployee = employeeService.findById(employeeId);
 
         if (tempEmployee ==null) {
             throw new RuntimeException("Employee id not found - " + employeeId);
@@ -60,7 +69,7 @@ public class EmployeeRestController {
 
         Employee patchedEmployee = jsonMapper.updateValue(tempEmployee, patchPayload);
 
-        Employee dbEmployee = employeeSerivce.save(patchedEmployee);
+        Employee dbEmployee = employeeService.save(patchedEmployee);
 
         return dbEmployee;
     }
@@ -68,13 +77,13 @@ public class EmployeeRestController {
     @DeleteMapping("/employees/{employeeId}")
     public String deleteEmployee(@PathVariable int employeeId) {
         
-        Employee tempEmployee = employeeSerivce.findById(employeeId);
+        Employee tempEmployee = employeeService.findById(employeeId);
 
         if (tempEmployee ==null) {
             throw new RuntimeException("Employee id not found - " + employeeId);
         }
 
-        employeeSerivce.deleteById(employeeId);
+        employeeService.deleteById(employeeId);
 
         return "Deleted employee id - " + employeeId;
     }

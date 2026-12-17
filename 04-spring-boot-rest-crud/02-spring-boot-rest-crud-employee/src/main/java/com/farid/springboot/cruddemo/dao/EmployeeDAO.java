@@ -1,5 +1,9 @@
 package com.farid.springboot.cruddemo.dao;
 
+import com.farid.springboot.cruddemo.entity.Employee;
+
+import java.util.List;
+
 public interface EmployeeDAO {
 
     List<Employee> findAll();
