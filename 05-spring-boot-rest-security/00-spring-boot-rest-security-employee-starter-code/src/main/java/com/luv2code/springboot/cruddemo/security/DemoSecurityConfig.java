@@ -14,28 +14,36 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class DemoSecurityConfig {
 
-    @Bean
-    public InMemoryUserDetailsManager userDetailsManager() {
-        UserDetails john = User.builder()
-                .username("john")
-                .password("{noop}test123")
-                .roles("EMPLOYEE")
-                .build();
+        @Bean
+        public UserDetailsManager userDetailsManager (DataSource dataSource) {
+                JdbcUserDetailsManager jdbcUserDetailsManager = JdbcUserDetailsManager(dataSource);
+                jdbcUserDetailsManager.setUsersByUsernameQuery("select user_id, pw, active from members where user_id=?");
+                jdbcUserDetailsManager.serAuthoritiesByUsernameQuery("select user_id, role from roles where user_id=?");
+                return jdbcUserDetailsManager;
+        }
 
-        UserDetails mary = User.builder()
-                .username("mary")
-                .password("{noop}test123")
-                .roles("EMPLOYEE", "MANAGER")
-                .build();
+//     @Bean
+//     public InMemoryUserDetailsManager userDetailsManager() {
+//         UserDetails john = User.builder()
+//                 .username("john")
+//                 .password("{noop}test123")
+//                 .roles("EMPLOYEE")
+//                 .build();
 
-        UserDetails susan = User.builder()
-                .username("susan")
-                .password("{noop}test123")
-                .roles("EMPLOYEE", "MANAGER", "ADMIN")
-                .build();
+//         UserDetails mary = User.builder()
+//                 .username("mary")
+//                 .password("{noop}test123")
+//                 .roles("EMPLOYEE", "MANAGER")
+//                 .build();
+
+//         UserDetails susan = User.builder()
+//                 .username("susan")
+//                 .password("{noop}test123")
+//                 .roles("EMPLOYEE", "MANAGER", "ADMIN")
+//                 .build();
         
-        return new InMemoryUserDetailsManager(john, mary, susan);
-    }
+//         return new InMemoryUserDetailsManager(john, mary, susan);
+//     }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
