@@ -1,5 +1,11 @@
 package com.farid.springboot.thymeleafdemo.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 @Controller
 public class HelloWorldController {
 
@@ -11,7 +17,7 @@ public class HelloWorldController {
 
     @RequestMapping("/processForm")
     public String processForm() {
-        return "helloworld";
+        return "helloworldv2";
     }
 
     @RequestMapping("/processFormV2")
@@ -19,15 +25,15 @@ public class HelloWorldController {
         String theName = request.getParameter("studentName");
         theName = theName.toUpperCase();
         String result = "Yo! " + theName;
-        model.addAttribute("message", result)
-        return "helloWorld";
+        model.addAttribute("message", result);
+        return "helloworldv2";
     }
 
     @RequestMapping("/processFormV3")
-    public String processFormV3(@ReuquestParam("studentName") String theName, Model model) {
+    public String processFormV3(@RequestParam("studentName") String theName, Model model) {
         theName = theName.toUpperCase();
         String result = "Hey My Friend from v3! " + theName;
-        model.addAttribute("message", result)
-        return "helloWorld";
+        model.addAttribute("message", result);
+        return "helloworldv2";
     }
 }
