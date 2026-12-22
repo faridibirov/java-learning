@@ -1,6 +1,8 @@
 package com.farid.springboot.thymeleafdemo.model;
 
 
+import java.util.List;
+
 public class Student {
 
     private String firstName;
@@ -9,7 +11,7 @@ public class Student {
     private String favoriteLanguage;
     private List<String> favoriteSystems;
 
-    private Student() {
+    public Student() {
 
     }
 
