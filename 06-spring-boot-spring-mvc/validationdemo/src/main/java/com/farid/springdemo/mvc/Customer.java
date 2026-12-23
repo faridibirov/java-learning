@@ -1,8 +1,8 @@
 package com.farid.springdemo.mvc;
 
 
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import com.farid.springdemo.mvc.validation.CourseCode;
+import jakarta.validation.constraints.*;
 
 
 public class Customer {
@@ -61,7 +61,7 @@ public class Customer {
     }
 
     public String getCourseCode() {
-        return postalCode;
+        return courseCode;
     }
 
     public void setCourseCode(String courseCode) {
