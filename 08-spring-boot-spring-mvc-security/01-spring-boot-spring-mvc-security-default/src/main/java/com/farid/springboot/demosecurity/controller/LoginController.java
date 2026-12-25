@@ -10,9 +10,17 @@ public class LoginController {
     @GetMapping("/showMyLoginPage")
     public String showmyLoginPage() 
     {
-        return "plain-login";
+        //return "plain-login";
+        return "fancy-login";
     }
 
-    
 
+    
+    @GetMapping("/access-denied")
+    public String showAccessDeniedPage() 
+    {
+        //return "plain-login";
+        return "access-denied";
+    }
+ 
 }
